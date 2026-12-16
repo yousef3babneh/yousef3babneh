@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b0d">
+<title>Midnight Station · Yousef</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ef3440' d='M16 1L30 16 16 31 2 16Z'/%3E%3Cpath fill='%230a0b0d' d='M16 8L23 16 16 24 9 16Z'/%3E%3C/svg%3E">
+<style>
+:root {color-scheme:dark; font: 14px/1.4 "Courier New",monospace; color:#f4eee2; background:#0a0b0d; --red:#ff424d}
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; min-height:100svh; display:grid; grid-template-rows:auto 1fr auto; background:radial-gradient(ellipse at center,#17171a,transparent 74%)}
+header,footer {display:flex; align-items:center; justify-content:space-between; padding:clamp(17px,3vw,38px) 5%; font-size:.86rem; letter-spacing:.12em; color:#bdb9b4}
+a {color:inherit; text-decoration:none}
+a:hover {color:#fff}
+a svg {vertical-align:-.29em; margin-right:.4em}
+header span,.counter {font-variant-numeric:tabular-nums; white-space:nowrap}
+main {align-self:center; width:min(94%,1280px); margin:auto; text-align:center; min-width:0}
+h1 {margin:0; color:#f9f3e7; font:normal clamp(19px,3.1vw,42px) Georgia,serif; text-transform:uppercase; letter-spacing:.18em; text-indent:.18em}
+.trim {margin:12px auto 3.5vh; width:clamp(144px,21vw,255px); display:block; color:var(--red)}
+#scene {aspect-ratio:3; line-height:0; cursor:pointer; width:100%}
+#scene>svg {width:100%; height:100%; overflow:hidden}
+#scene .white-title {filter:none}
+#scene #listen {display:none}
+.panel {display:flex; align-items:center; justify-content:center; gap:24px; width:min(87%,890px); margin:clamp(20px,4vh,44px) auto 0}
+button {display:inline-flex; align-items:center; justify-content:center; gap:11px; background:none; color:inherit; padding:0; min-height:46px; cursor:pointer; font:600 .93rem "Courier New",monospace; border:0; letter-spacing:.09em; white-space:nowrap}
+button[disabled] {cursor:wait; opacity:.65}
+button svg {width:22px; height:22px}
+#play {min-width:210px; padding:0 22px; border:1px solid #e13945; background:#90101d29; border-radius:2px}
+#play svg {width:17px; fill:var(--red)}
+#play:hover {background:#b51929}
+#play:hover svg {fill:white}
+#sound {min-width:45px}
+#sound:hover {color:var(--red)}
+:focus-visible {outline:2px solid white; outline-offset:5px}
+#meter {flex:1; position:relative; min-width:72px; height:44px; display:flex; align-items:center}
+#meter svg {width:100%; height:34px}
+#meter input {position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer}
+#meter:focus-within {outline:1px solid #f6e3d2}
+[data-playing="false"] .on, [data-playing="true"] .off, [aria-pressed="false"] .silent, [aria-pressed="true"] .loud {display:none}
+.counter {font-size:13px; color:#aba6a2}
+time {color:#f8f3ef}
+footer {justify-content:center; text-align:center; line-height:1.9; letter-spacing:.24em; font-size:.75rem}
+footer b {color:var(--red); margin:0 12px}
+@media(max-width:680px){
+ header {font-size:.78rem; letter-spacing:.05em; padding-block:24px}
+ main {width:96%}
+ .panel {width:86%; display:grid; gap:12px 6px; grid-template-columns:1fr auto}
+ #meter {grid-column:1/-1; grid-row:1}
+ .counter {position:absolute; left:-9999px}
+ #play {min-width:0}
+ #scene {aspect-ratio:1.7}
+ footer {font-size:.68rem; letter-spacing:.14em}
+ footer b {margin:0 6px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+ header {padding:9px 5%}
+ h1,footer,.trim {display:none}
+ main {width:min(92%, 200vh)}
+ .panel {margin-top:6px; display:flex; gap:12px}
+ #play {min-width:190px}
+ #scene {aspect-ratio:3}
+}
+</style>
+</head>
+<body data-playing="false">
+<header>
+<a href="https://github.com/yousef3babneh"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M9 4l-6 6 6 6M3 10h15"/></svg>@yousef3babneh</a>
+<span>00:16 &nbsp; / &nbsp; LOOP</span>
+</header>
+<main>
+<h1>Midnight Station</h1>
+<svg class="trim" viewBox="0 0 244 18" aria-hidden="true" fill="currentColor">
+<path d="M122 0l8 9-8 9-8-9zm0 3-5 6 5 6 5-6z" fill-rule="evenodd"/><path d="M122 6l2.5 3-2.5 3-2.5-3z"/>
+<path d="M0 9l107-1v2zM30 5h77v1H30zm0 7h77v1H30zm79-9h2v12h-2z" id="rule"/>
+<use href="#rule" transform="translate(244) scale(-1 1)"/>
+</svg>
+<div id="scene" role="img" aria-label="A steam train approaches a traveller with a red umbrella under the station clock."></div>
+<div class="panel">
+<button id="play" disabled aria-label="Play with sound"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="off" d="M3 1v18L19 10Z"/><path class="on" d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg><span>PLAY WITH SOUND</span></button>
+<div id="meter"><svg viewBox="0 0 720 40" preserveAspectRatio="none" aria-hidden="true">
+<defs><clipPath id="elapsed"><rect id="progress" width="0" height="40"/></clipPath></defs>
+<g fill="#636065"><path id="wave" d="M0 8h3v24h-3ZM5 6h3v28h-3ZM10 8h3v24h-3ZM15 11h3v18h-3ZM20 9h3v22h-3ZM25 9h3v22h-3ZM30 10h3v20h-3ZM35 8h3v24h-3ZM40 4h3v32h-3ZM45 5h3v30h-3ZM50 4h3v32h-3ZM55 4h3v32h-3ZM60 2h3v36h-3ZM65 4h3v32h-3ZM70 5h3v30h-3ZM75 2h3v36h-3ZM80 2h3v36h-3ZM85 4h3v32h-3ZM90 5h3v30h-3ZM95 5h3v30h-3ZM100 5h3v30h-3ZM105 9h3v22h-3ZM110 8h3v24h-3ZM115 8h3v24h-3ZM120 8h3v24h-3ZM125 7h3v26h-3ZM130 6h3v28h-3ZM135 6h3v28h-3ZM140 7h3v26h-3ZM145 7h3v26h-3ZM150 6h3v28h-3ZM155 8h3v24h-3ZM160 9h3v22h-3ZM165 6h3v28h-3ZM170 9h3v22h-3ZM175 10h3v20h-3ZM180 8h3v24h-3ZM185 6h3v28h-3ZM190 7h3v26h-3ZM195 10h3v20h-3ZM200 8h3v24h-3ZM205 8h3v24h-3ZM210 9h3v22h-3ZM215 11h3v18h-3ZM220 4h3v32h-3ZM225 7h3v26h-3ZM230 10h3v20h-3ZM235 6h3v28h-3ZM240 7h3v26h-3ZM245 9h3v22h-3ZM250 9h3v22h-3ZM255 5h3v30h-3ZM260 8h3v24h-3ZM265 10h3v20h-3ZM270 6h3v28h-3ZM275 5h3v30h-3ZM280 3h3v34h-3ZM285 5h3v30h-3ZM290 4h3v32h-3ZM295 4h3v32h-3ZM300 5h3v30h-3ZM305 7h3v26h-3ZM310 6h3v28h-3ZM315 7h3v26h-3ZM320 8h3v24h-3ZM325 7h3v26h-3ZM330 7h3v26h-3ZM335 9h3v22h-3ZM340 10h3v20h-3ZM345 10h3v20h-3ZM350 11h3v18h-3ZM355 11h3v18h-3ZM360 11h3v18h-3ZM365 11h3v18h-3ZM370 12h3v16h-3ZM375 13h3v14h-3ZM380 12h3v16h-3ZM385 13h3v14h-3ZM390 13h3v14h-3ZM395 13h3v14h-3ZM400 13h3v14h-3ZM405 13h3v14h-3ZM410 14h3v12h-3ZM415 13h3v14h-3ZM420 14h3v12h-3ZM425 14h3v12h-3ZM430 14h3v12h-3ZM435 13h3v14h-3ZM440 13h3v14h-3ZM445 14h3v12h-3ZM450 13h3v14h-3ZM455 13h3v14h-3ZM460 13h3v14h-3ZM465 14h3v12h-3ZM470 13h3v14h-3ZM475 13h3v14h-3ZM480 14h3v12h-3ZM485 14h3v12h-3ZM490 13h3v14h-3ZM495 13h3v14h-3ZM500 14h3v12h-3ZM505 11h3v18h-3ZM510 12h3v16h-3ZM515 13h3v14h-3ZM520 14h3v12h-3ZM525 12h3v16h-3ZM530 13h3v14h-3ZM535 14h3v12h-3ZM540 12h3v16h-3ZM545 12h3v16h-3ZM550 11h3v18h-3ZM555 13h3v14h-3ZM560 13h3v14h-3ZM565 13h3v14h-3ZM570 13h3v14h-3ZM575 14h3v12h-3ZM580 10h3v20h-3ZM585 11h3v18h-3ZM590 13h3v14h-3ZM595 9h3v22h-3ZM600 10h3v20h-3ZM605 12h3v16h-3ZM610 13h3v14h-3ZM615 10h3v20h-3ZM620 11h3v18h-3ZM625 12h3v16h-3ZM630 11h3v18h-3ZM635 11h3v18h-3ZM640 11h3v18h-3ZM645 12h3v16h-3ZM650 9h3v22h-3ZM655 10h3v20h-3ZM660 12h3v16h-3ZM665 12h3v16h-3ZM670 10h3v20h-3ZM675 10h3v20h-3ZM680 12h3v16h-3ZM685 8h3v24h-3ZM690 8h3v24h-3ZM695 10h3v20h-3ZM700 12h3v16h-3ZM705 10h3v20h-3ZM710 11h3v18h-3ZM715 12h3v16h-3Z"/></g><use href="#wave" clip-path="url(#elapsed)" fill="#ff424d"/>
+</svg><input id="seek" type="range" min="0" max="16" step="0.05" value="0" aria-label="Seek in seconds"></div>
+<div class="counter"><time>00:00</time> / 00:16</div>
+<button id="sound" aria-label="Mute" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="loud" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="M16 9l6 6m0-6-6 6"/></svg></button>
+</div>
+<audio id="train" preload="auto" loop playsinline src="steam.wav"></audio>
+<noscript>Enable JavaScript to play the film, or <a href="steam.wav">listen to the soundscape</a>.</noscript>
+</main>
+<footer><span>STEAM WHISTLE<b>◆</b>RAILS<b>◆</b>RAIN</span></footer>
+<script>
+const byId = id => document.getElementById(id)
+const scene=byId('scene'), track=byId('train'), play=byId('play'), sound=byId('sound'), seek=byId('seek')
+const compact=matchMedia('(max-width:680px) and (orientation:portrait)')
+const motion=matchMedia('(prefers-reduced-motion:reduce)')
+let artwork, animation=[], frame
+function layout(){
+  if(artwork)artwork.setAttribute('viewBox',compact.matches?'468 0 612 360':'0 0 1080 360')
+}
+function sync(){
+  const t=track.currentTime
+  byId('progress').setAttribute('width',String(t*45))
+  document.querySelector('time').textContent='00:'+String(Math.floor(t)).padStart(2,'0')
+  seek.value=t
+  for(const a of animation)a.currentTime=t*1000
+}
+function draw(){
+  sync()
+  if(!track.paused)frame=requestAnimationFrame(draw)
+}
+function controls(){
+  const active=!track.paused
+  document.body.dataset.playing=String(active)
+  const label=active?'Pause':track.muted?'Play muted':track.currentTime>.08?'Resume':'Play with sound'
+  play.setAttribute('aria-label',label)
+  play.querySelector('span').textContent=label.toUpperCase()
+  sound.setAttribute('aria-pressed',String(track.muted))
+  sound.setAttribute('aria-label',track.muted?'Unmute':'Mute')
+  cancelAnimationFrame(frame)
+  draw()
+}
+async function toggle(){
+  if(play.disabled)return
+  if(track.paused){
+    try {await track.play()} catch {controls()}
+  } else track.pause()
+}
+function prepare(){
+  animation=scene.getAnimations({subtree:true})
+  for(const a of animation)a.pause()
+  sync()
+}
+async function init(){
+  const svg=await fetch('station.svg').then(response=>response.text())
+  scene.innerHTML=svg
+  artwork=scene.querySelector('svg')
+  layout()
+  prepare()
+  compact.addEventListener('change',layout)
+  motion.addEventListener('change',prepare)
+  play.disabled=false
+  play.addEventListener('click',toggle)
+  scene.addEventListener('click',toggle)
+  sound.addEventListener('click',()=>{track.muted=!track.muted;controls()})
+  seek.addEventListener('input',()=>{track.currentTime=+seek.value;sync()})
+  for(const type of ['playing','pause','seeked'])track.addEventListener(type,controls)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)track.pause()})
+  if(!document.hidden)await toggle()
+}
+init().catch(()=>{scene.innerHTML='<a href="station.svg">Open the animation</a>';track.controls=true;document.querySelector('.panel').hidden=true})
+</script>
+</body>
+</html>
+
