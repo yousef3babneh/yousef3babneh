@@ -1,7 +1,7 @@
 <p align="center">
-  <img width="100%" src="art/eclipse-soft.svg" alt="Yousef · @yousef3babneh — a watchful eye beneath an eclipse">
-  <img width="100%" src="art/raven-soft.svg" alt="I build tools for writing code and games for learning it, in Arabic and English. My toolkit includes JavaScript, HTML, CSS, Three.js, Git and GitHub.">
-  <a href="https://yousef3babneh.github.io/CodeBot-95/"><img width="100%" src="art/codebot-soft.svg" alt="Explore CodeBot 95, a Windows editor with a ’90s desktop and 24 coding puzzles you can play"></a>
-  <a href="https://github.com/yousef3babneh?tab=overview#year-list-container"><img width="100%" src="art/activity.svg" alt="GitHub contributions over the past year"></a>
-  <a href="https://github.com/yousef3babneh?tab=repositories"><img width="100%" src="art/nevermore-soft.svg" alt="Nevermore — browse my repositories"></a>
+  <img src="art/station.svg" width="100%" alt="Yousef · @yousef3babneh — Midnight Station">
+  <img src="art/projector.svg" width="100%" alt="I build coding tools and puzzle games in Arabic and English. Toolkit — JavaScript, HTML, CSS, Three.js, Git and GitHub.">
+  <a href="https://yousef3babneh.github.io/CodeBot-95/"><img src="art/premiere.svg" width="100%" alt="Explore CodeBot 95, a retro Windows editor with 24 coding puzzles you can play"></a>
+  <a href="https://github.com/yousef3babneh?tab=overview#year-list-container"><img src="art/activity.svg" width="100%" alt="My GitHub contribution calendar for the past year"></a>
+  <a href="https://github.com/yousef3babneh?tab=repositories"><img src="art/platform.svg" width="100%" alt="The End · Browse my repositories"></a>
 </p>

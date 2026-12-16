@@ -1,10 +1,13 @@
-# Nevermore
+# Midnight Station
 
-Original profile design for [Yousef](https://github.com/yousef3babneh). The eclipse portrait and cathedral landscape were created with OpenAI image generation. The motion, lettering layout and game scene were drawn programmatically.
+A silent film in five scenes for [Yousef](https://github.com/yousef3babneh). The opening and closing illustrations and the projector were made with OpenAI image generation. The motion, clock, lighting, countdown, train and calendar were drawn programmatically. All profile artwork is served from this repository.
 
-- The statue and raven come from Gustave Doré’s illustration for Edgar Allan Poe’s *The Raven*, “Perched upon a bust of Pallas” (1884). [Public domain engraving on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Gustave_Dore_Raven15.jpg).
-- [UnifrakturMaguntia](https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia) lettering is used under the SIL Open Font License. The font itself is not distributed.
-- The JavaScript, HTML5, CSS, Three.js, Git and GitHub marks come from [Simple Icons](https://simpleicons.org/). Their owners retain their respective trademarks.
-- The robot is from [CodeBot 95](https://github.com/yousef3babneh/CodeBot-95). See [license](CODEBOT-LICENSE.txt).
+- The project short features the [CodeBot 95](https://github.com/yousef3babneh/CodeBot-95) robot. See [license](CODEBOT-LICENSE.txt).
+- The heading lettering uses [Limelight](https://github.com/google/fonts/tree/main/ofl/limelight), distributed under the SIL Open Font License. The font itself is not bundled.
+- The six technology marks come from [Simple Icons](https://simpleicons.org/). Each mark belongs to its owner.
 
-The calendar is rendered from GitHub's contribution data. The workflow updates only the SVG in the profile repository. All illustrations are local files.
+The GitHub Actions workflow redraws the contribution calendar from GitHub's daily counts. Its red squares mark active days.
+
+## Earlier designs
+
+The Nevermore design used Gustave Doré’s [illustration for The Raven](https://commons.wikimedia.org/wiki/File:Paul_Gustave_Dore_Raven15.jpg) and [UnifrakturMaguntia](https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia). The Nevermore and Celestial Atlas illustrations also used OpenAI image generation.
